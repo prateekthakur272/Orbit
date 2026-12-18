@@ -7,6 +7,11 @@ Built with SwiftUI.
 <img width="1470" height="923" alt="Screenshot 2026-10-26 at 9 18 04 PM" src="https://github.com/user-attachments/assets/407a1586-9c14-4b9e-8ae2-adfe9698f82f" />
 
 
+## Repository layout
+
+- [`swiftui/`](swiftui): the original native macOS app (SwiftUI). Open `swiftui/Orbit.xcodeproj` in Xcode.
+- [`flutter/`](flutter): port of the app to Flutter (UI) + Rust (scanning and cleanup core) via `flutter_rust_bridge`. See [flutter/README.md](flutter/README.md) for parity notes.
+
 ## Features
 
 - **Smart Care**: one-click scan across the common junk categories.
@@ -36,7 +41,7 @@ Built with SwiftUI.
 
 ```sh
 git clone <repo-url>
-cd Orbit
+cd Orbit/swiftui
 open Orbit.xcodeproj
 ```
 

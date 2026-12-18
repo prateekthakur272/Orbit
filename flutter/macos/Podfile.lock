@@ -1,0 +1,49 @@
+PODS:
+  - cross_file_darwin (0.0.1):
+    - Flutter
+    - FlutterMacOS
+  - desktop_drop (0.0.1):
+    - Flutter
+    - FlutterMacOS
+  - FlutterMacOS (1.0.0)
+  - package_info_plus (0.0.1):
+    - FlutterMacOS
+  - rust_lib_orbit_flutter (0.0.1):
+    - FlutterMacOS
+  - shared_preferences_foundation (0.0.1):
+    - Flutter
+    - FlutterMacOS
+
+DEPENDENCIES:
+  - cross_file_darwin (from `Flutter/ephemeral/.symlinks/plugins/cross_file_darwin/darwin`)
+  - desktop_drop (from `Flutter/ephemeral/.symlinks/plugins/desktop_drop/darwin`)
+  - FlutterMacOS (from `Flutter/ephemeral`)
+  - package_info_plus (from `Flutter/ephemeral/.symlinks/plugins/package_info_plus/macos`)
+  - rust_lib_orbit_flutter (from `Flutter/ephemeral/.symlinks/plugins/rust_lib_orbit_flutter/macos`)
+  - shared_preferences_foundation (from `Flutter/ephemeral/.symlinks/plugins/shared_preferences_foundation/darwin`)
+
+EXTERNAL SOURCES:
+  cross_file_darwin:
+    :path: Flutter/ephemeral/.symlinks/plugins/cross_file_darwin/darwin
+  desktop_drop:
+    :path: Flutter/ephemeral/.symlinks/plugins/desktop_drop/darwin
+  FlutterMacOS:
+    :path: Flutter/ephemeral
+  package_info_plus:
+    :path: Flutter/ephemeral/.symlinks/plugins/package_info_plus/macos
+  rust_lib_orbit_flutter:
+    :path: Flutter/ephemeral/.symlinks/plugins/rust_lib_orbit_flutter/macos
+  shared_preferences_foundation:
+    :path: Flutter/ephemeral/.symlinks/plugins/shared_preferences_foundation/darwin
+
+SPEC CHECKSUMS:
+  cross_file_darwin: 1efa59e5c28fff2c0b31fcc45d49dbe1b4709505
+  desktop_drop: b3ecb79c5c540b38feda9c31540e664c0a281da7
+  FlutterMacOS: c232990155153907050900a2e175c7773903ba4e
+  package_info_plus: f0052d280d17aa382b932f399edf32507174e870
+  rust_lib_orbit_flutter: b6e74c5106315202d99acd6d9d000f483dfad6a0
+  shared_preferences_foundation: a7c3904f2dedb3701dd1903cb152ef5e7df92422
+
+PODFILE CHECKSUM: 1e95c36afbfd1cb6423ceca4de7a8e1b256fb6ac
+
+COCOAPODS: 1.16.2

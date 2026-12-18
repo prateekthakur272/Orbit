@@ -1,0 +1,9 @@
+pub mod apps;
+pub mod duplicates;
+pub mod explorer;
+pub mod large_files;
+pub mod photos;
+pub mod system;
+pub mod trash_bins;
+pub mod types;
+pub mod dev;
