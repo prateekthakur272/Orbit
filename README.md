@@ -1,20 +1,16 @@
 # Orbit
 
-A native macOS app for reclaiming disk space and keeping your Mac tidy. Orbit scans your system, shows you exactly what is taking up room, and moves cleanup candidates to the Trash so you can review before anything is gone for good.
+A macOS app for reclaiming disk space and keeping your Mac tidy. Orbit scans your system, shows you exactly what is taking up room, and moves cleanup candidates to the Trash so you can review before anything is gone for good.
 
-Built with SwiftUI.
+Built with **Flutter** (UI) and **Rust** (scanning and cleanup), bridged with [`flutter_rust_bridge`](https://cjycode.com/flutter_rust_bridge/).
 
-<img width="1470" height="923" alt="Screenshot 2026-10-26 at 9 18 04 PM" src="https://github.com/user-attachments/assets/407a1586-9c14-4b9e-8ae2-adfe9698f82f" />
-
-
-## Repository layout
-
-- [`swiftui/`](swiftui): the original native macOS app (SwiftUI). Open `swiftui/Orbit.xcodeproj` in Xcode.
-- [`flutter/`](flutter): port of the app to Flutter (UI) + Rust (scanning and cleanup core) via `flutter_rust_bridge`. See [flutter/README.md](flutter/README.md) for parity notes.
+<p align="center">
+  <img src="docs/screenshots/smart-care.png" alt="Orbit Smart Care" width="900">
+</p>
 
 ## Features
 
-- **Smart Care**: one-click scan across the common junk categories.
+- **Smart Care**: one-click scan across the common junk categories, at four depths (Quick, Developer, Full, Deep).
 - **System cleanup**: system junk (logs, crash reports), user caches, Mail attachments and leftovers from uninstalled apps.
 - **Developer cleanup**: Xcode (DerivedData, device support, simulators, archives), Homebrew, Node tooling (npm, Yarn, pnpm, Bun, Deno), Docker caches, language toolchains (Gradle, Maven, Python, Rust, Go), AI apps and editors, and project build artifacts such as `node_modules`, `build` and `target`.
 - **Space Explorer**: visualize where your disk space is going.
@@ -22,54 +18,44 @@ Built with SwiftUI.
 - **Duplicate Finder** and **Similar Photos**: reclaim space from copies and near-copies.
 - **Uninstaller**: remove apps together with their support files, containers and caches.
 - **App Updates**, **Trash Bins**, **Protection**, **Performance** and **History** views.
+- **Command palette** (`⌘K`), custom title bar, dark and light themes.
 
-> Orbit scans are read-only. Docker container data is shown but never removed.
+> Scans are read-only. Every cleanup shows a review first, each item is re-checked right before it moves, and everything goes to the Trash so it can be put back. Docker container data is shown but never removed.
 
-## Screenshots
+## Install
 
-<img width="1470" height="923" alt="Screenshot 2026-10-26 at 9 17 46 PM" src="https://github.com/user-attachments/assets/cd821862-fa1b-4620-ae2d-16975fce4897" />
-<img width="1470" height="923" alt="Screenshot 2026-10-26 at 9 18 23 PM" src="https://github.com/user-attachments/assets/81ee415d-b694-4919-8eac-2b56867d260f" />
-<img width="1470" height="923" alt="Screenshot 2026-10-26 at 9 18 38 PM" src="https://github.com/user-attachments/assets/54b0a0ec-3f73-42c7-894d-c2272ca29fce" />
+Download the latest `.dmg` or `.pkg` from the [Releases page](https://github.com/prateekthakur272/Orbit/releases/latest). Builds are universal (Apple Silicon and Intel) and signed ad hoc, so macOS asks you to confirm the first launch (right-click **Orbit** ▸ **Open**). Requires macOS 12 or later.
 
+## Build and run
 
-## Requirements
-
-- macOS (the project's deployment target is set in `Orbit.xcodeproj`)
-- Xcode with a matching SDK
-
-## Build & Run
+You need Xcode, [Flutter](https://docs.flutter.dev/get-started/install/macos) (stable) and [Rust](https://rustup.rs) with both Apple targets (`rustup target add aarch64-apple-darwin x86_64-apple-darwin`).
 
 ```sh
-git clone <repo-url>
-cd Orbit/swiftui
-open Orbit.xcodeproj
+git clone https://github.com/prateekthakur272/Orbit.git
+cd Orbit
+flutter pub get
+flutter run -d macos
 ```
 
-Select the **Orbit** scheme and press **Run** (⌘R).
+After changing anything under `rust/src/api`, regenerate the bridge with `flutter_rust_bridge_codegen generate`. See [Building and releasing](docs/building-and-releasing.md).
 
 ## Permissions
 
-Orbit runs in the macOS App Sandbox, which only grants access to folders you explicitly choose. On first use you will be asked to select:
+Orbit is not sandboxed (a disk cleaner has to read `~/Library`). Grant **Full Disk Access** so protected folders (Mail, Safari, Photos) and your Trash can be read: **System Settings ▸ Privacy & Security ▸ Full Disk Access**, then reopen Orbit. Without it Orbit still works but results are incomplete and *Put Back* is unavailable.
 
-- your **home folder**, for developer and system cleanup scans
-- the **disk** or **/Applications**, for Space Explorer and the Uninstaller
+## Tests
 
-Nothing is accessed until you grant it.
-
-## Project Structure
-
-```
-Orbit/
-├── OrbitApp.swift      App entry point
-├── ContentView.swift   Sidebar and navigation
-├── Domain/             Models (items, groups, scan results)
-├── Features/           SwiftUI views and view models, one per feature
-└── Services/           Scanners, executors and storage
-                        (DevScanner, FileScanner, DuplicateFinder,
-                         PhotoSimilarity, AppInventory, TrashService,
-                         CleanupExecutor, HistoryStore, SystemInfo)
+```sh
+(cd rust && cargo test)                                    # Rust unit tests
+flutter analyze --no-fatal-infos                           # static analysis
+flutter test integration_test/simple_test.dart -d macos    # Dart -> Rust, end to end
 ```
 
-## License
+## Documentation
 
-Add a license here.
+- [User manual](docs/user-manual.md), [Getting started](docs/getting-started.md), [Features](docs/features.md), [Keyboard shortcuts](docs/keyboard-shortcuts.md), [Troubleshooting](docs/troubleshooting.md)
+- [Architecture](docs/ARCHITECTURE.md), [Project structure](docs/project-structure.md), [Engineering guidelines](docs/guidelines.md), [Building and releasing](docs/building-and-releasing.md), [Contributing](docs/contributing.md), [Product specification](docs/product-specification.md)
+
+## History
+
+Orbit began as a SwiftUI app. That version was replaced by this Flutter + Rust one; its code remains available in the git history.
