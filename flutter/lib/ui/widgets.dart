@@ -115,8 +115,11 @@ class Btn extends StatelessWidget {
 }
 
 class IconBtn extends StatelessWidget {
-  const IconBtn({super.key, required this.icon, this.onClick, this.tooltip, this.size = 28, this.iconSize = 15, this.color, this.active = false});
-  final IconData icon;
+  const IconBtn({super.key, this.icon, this.iconBuilder, this.onClick, this.tooltip, this.size = 28, this.iconSize = 15, this.color, this.active = false});
+  final IconData? icon;
+
+  /// Draws a custom glyph (e.g. the GitHub mark) in the button's current colour instead of [icon].
+  final Widget Function(Color color)? iconBuilder;
   final VoidCallback? onClick;
   final String? tooltip;
   final double size, iconSize;
@@ -135,7 +138,7 @@ class IconBtn extends StatelessWidget {
         return Container(
           width: size, height: size,
           decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(6)),
-          child: Center(child: Icon(icon, size: iconSize, color: c)),
+          child: Center(child: iconBuilder != null ? iconBuilder!(c) : Icon(icon, size: iconSize, color: c)),
         );
       },
     );

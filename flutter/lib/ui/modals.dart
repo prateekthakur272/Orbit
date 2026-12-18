@@ -8,6 +8,7 @@ import 'package:orbit_flutter/core/prefs.dart';
 import 'package:orbit_flutter/src/rust/api/system.dart' as sys;
 import 'package:orbit_flutter/ui/common.dart' show confirmDialog;
 import 'package:orbit_flutter/ui/pages/smart_care.dart' show ScanStrategy;
+import 'package:orbit_flutter/ui/github_icon.dart';
 import 'package:orbit_flutter/ui/shell.dart' show modKey;
 import 'package:orbit_flutter/ui/theme.dart';
 import 'package:orbit_flutter/ui/widgets.dart';
@@ -645,7 +646,7 @@ class DeveloperDialog extends StatelessWidget {
                             color: p.accent.withValues(alpha: h ? 0.2 : 0.12), borderRadius: BorderRadius.circular(4),
                             border: Border.all(color: h ? p.accent : p.accent.withValues(alpha: 0.3)),
                           ),
-                          child: Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.code_rounded, size: 11, color: p.accent), const SizedBox(width: 4), T('@prateekthakur272', size: 10.5, color: p.accent, weight: FontWeight.w600)]),
+                          child: Row(mainAxisSize: MainAxisSize.min, children: [GitHubIcon(size: 11, color: p.accent), const SizedBox(width: 4), T('@prateekthakur272', size: 10.5, color: p.accent, weight: FontWeight.w600)]),
                         ),
                       ),
                     ]),

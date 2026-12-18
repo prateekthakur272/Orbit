@@ -12,6 +12,7 @@ import 'package:orbit_flutter/core/window.dart';
 import 'package:orbit_flutter/src/rust/api/types.dart';
 import 'package:orbit_flutter/ui/command_palette.dart';
 import 'package:orbit_flutter/ui/common.dart';
+import 'package:orbit_flutter/ui/github_icon.dart';
 import 'package:orbit_flutter/ui/modals.dart';
 import 'package:orbit_flutter/ui/pages/app_updates.dart';
 import 'package:orbit_flutter/ui/pages/dev_cleanup.dart';
@@ -488,7 +489,7 @@ class StatusBar extends StatelessWidget {
           const SizedBox(width: 4),
           IconBtn(icon: Icons.info_rounded, size: 20, iconSize: 13, tooltip: 'About Orbit', onClick: () => ui.openModal(ModalKind.about)),
           const SizedBox(width: 4),
-          IconBtn(icon: Icons.code_rounded, size: 20, iconSize: 13, tooltip: 'Developer & project', onClick: () => ui.openModal(ModalKind.developer)),
+          IconBtn(iconBuilder: (c) => GitHubIcon(size: 13, color: c), size: 20, iconSize: 13, tooltip: 'Developer & project', onClick: () => ui.openModal(ModalKind.developer)),
           const SizedBox(width: 4),
           IconBtn(icon: Icons.bug_report_rounded, size: 20, iconSize: 13, tooltip: 'Report an issue', onClick: () => sys.openUrl(url: AppConfig.ISSUES_URL)),
           if (ui.availableUpdate != null) ...[
