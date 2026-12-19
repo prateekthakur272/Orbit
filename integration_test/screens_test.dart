@@ -26,7 +26,7 @@ void main() {
   Future<void> shot(WidgetTester t, String name) async {
     await t.pump(const Duration(milliseconds: 600));
     final b = key.currentContext!.findRenderObject() as RenderRepaintBoundary;
-    final img = await b.toImage(pixelRatio: 1.5);
+    final img = await b.toImage(pixelRatio: double.parse(const String.fromEnvironment('PR', defaultValue: '1.5')));
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
     await File('$out/$name.png').writeAsBytes(data!.buffer.asUint8List());
   }
