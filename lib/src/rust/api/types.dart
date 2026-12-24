@@ -17,6 +17,7 @@ enum DevGroup {
   brew,
   node,
   docker,
+  androidStudio,
   buildTools,
   projects,
   deep,

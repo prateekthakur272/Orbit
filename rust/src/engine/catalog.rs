@@ -69,7 +69,6 @@ fn build_locations() -> Vec<KnownLocation> {
         l(".ivy2/cache", "Ivy cache", "sbt", G::BuildTools, R, "Downloaded dependencies. Re-fetched on the next build."),
         l("Library/Caches/Coursier", "Coursier cache", "Scala", G::BuildTools, R, "Downloaded dependencies. Re-fetched on demand."),
         l(".terraform.d/plugin-cache", "Terraform plugin cache", "Terraform", G::BuildTools, R, "Provider binaries. Re-downloaded by `terraform init`."),
-        l(".android/cache", "Android SDK cache", "Android", G::BuildTools, R, "SDK manager download cache. Refilled on demand."),
         l("Library/Caches/JetBrains", "JetBrains IDE caches", "JetBrains", G::Agents, R, &q("IDE indexes and caches. Rebuilt on next launch, which re-indexes projects.")),
         l("Library/Logs/JetBrains", "JetBrains logs", "JetBrains", G::Agents, R, "IDE logs only."),
         l("Library/Caches/Zed", "Zed cache", "Zed", G::Agents, R, &q("Editor cache. Recreated on use.")),
@@ -145,8 +144,14 @@ fn build_locations() -> Vec<KnownLocation> {
         l("Library/Developer/Xcode/DocumentationCache", "Xcode documentation cache", "Xcode", G::Xcode, R, "Cached documentation indexes. Rebuilt on demand."),
         l("Library/Developer/Xcode/UserData/IB Support", "Interface Builder support", "Xcode", G::Xcode, R, "Interface Builder caches. Rebuilt on demand."),
         l("Library/Logs/CoreSimulator", "Simulator logs", "Xcode", G::Xcode, R, "Simulator diagnostic logs."),
-        l(".android/avd", "Android virtual devices", "Android", G::BuildTools, C, "Emulator images and their data. Recreating them takes time and loses emulator app data."),
-        l("Library/Android/sdk/system-images", "Android system images", "Android", G::BuildTools, C, "Emulator system images. Re-downloadable in the SDK Manager, but large."),
+        // Android Studio & SDK
+        l(".android/avd", "Android virtual devices", "Android Studio", G::AndroidStudio, C, "Emulator devices and their data. Recreating them takes time and loses the apps and files inside each emulator."),
+        l("Library/Android/sdk/system-images", "Android system images", "Android Studio", G::AndroidStudio, C, "Emulator system images. Re-downloadable in the SDK Manager, but large."),
+        l("Library/Android/sdk/ndk", "Android NDK versions", "Android Studio", G::AndroidStudio, C, "Installed NDK versions. Re-downloadable in the SDK Manager, but projects that pin a version will fetch it again."),
+        l("Library/Android/sdk/.downloadIntermediates", "SDK download leftovers", "Android Studio", G::AndroidStudio, R, "Partial and finished SDK downloads. Safe to remove."),
+        l("Library/Android/sdk/.temp", "SDK temporary files", "Android Studio", G::AndroidStudio, R, "Temporary files from SDK installs."),
+        l(".android/cache", "Android SDK cache", "Android Studio", G::AndroidStudio, R, "SDK manager download cache. Refilled on demand."),
+        l(".android/build-cache", "Android build cache", "Android Studio", G::AndroidStudio, R, "Legacy Android Gradle plugin build cache. Recreated by builds."),
         l(".claude/debug", "Claude Code debug logs", "Claude Code", G::Agents, R, "Debug logs from past sessions."),
         l(".claude/statsig", "Claude Code feature cache", "Claude Code", G::Agents, R, "Cached feature-flag data. Recreated on use."),
         l(".claude/todos", "Claude Code task lists", "Claude Code", G::Agents, C, "Per-session task lists. Removing them loses the to-do state of past sessions."),
@@ -158,6 +163,21 @@ fn build_locations() -> Vec<KnownLocation> {
         l(".claude/projects", "Claude Code session history", "Claude Code", G::Agents, C, "Conversation transcripts per project. Removing them deletes your history and the ability to resume past sessions."),
         l("Library/Caches/com.todesktop.230313mzl4w4u92", "Cursor app cache", "Cursor", G::Agents, R, &q("Application cache. Recreated on use.")),
     ];
+    // Android Studio keeps one folder per installed version, e.g. AndroidStudio2026.2.3.
+    for (base, what, risk, note) in [
+        ("Library/Caches/Google", "caches", R, "IDE indexes and caches. Rebuilt on next launch, which re-indexes projects."),
+        ("Library/Logs/Google", "logs", R, "IDE logs only."),
+        ("Library/Application Support/Google", "settings and plugins", C, "Settings, keymaps, plugins and local history for this version. Delete only versions you no longer use."),
+    ] {
+        let Some(home) = dirs::home_dir() else { continue };
+        let Ok(rd) = std::fs::read_dir(home.join(base)) else { continue };
+        let mut names: Vec<String> = rd.flatten().filter_map(|e| e.file_name().into_string().ok()).filter(|n| n.starts_with("AndroidStudio")).collect();
+        names.sort();
+        for n in names {
+            let note = if risk == R { q(note) } else { note.to_string() };
+            v.push(l(&format!("{base}/{n}"), &format!("{n} {what}"), "Android Studio", G::AndroidStudio, risk, &note));
+        }
+    }
     for (folder, title) in [("Cursor", "Cursor"), ("Antigravity", "Antigravity"), ("Code", "VS Code"), ("Windsurf", "Windsurf"), ("Claude", "Claude")] {
         for sub in ["Cache", "CachedData", "Code Cache", "GPUCache", "logs", "CachedExtensionVSIXs", "Crashpad", "DawnCache", "Service Worker/CacheStorage"] {
             let what = if sub == "logs" { "logs" } else { "cache" };

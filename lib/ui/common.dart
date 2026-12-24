@@ -12,6 +12,7 @@ extension DevGroupInfo on DevGroup {
         DevGroup.brew => 'Brew Cache',
         DevGroup.node => 'Node Cache',
         DevGroup.docker => 'Docker Cache',
+        DevGroup.androidStudio => 'Android Studio',
         DevGroup.buildTools => 'Languages & Build Tools',
         DevGroup.projects => 'Project Build Artifacts',
         DevGroup.deep => 'Deep Cleanup: ~/.cache & Stale Installers',
@@ -22,7 +23,7 @@ extension DevGroupInfo on DevGroup {
       };
 
   static const developerGroups = [
-    DevGroup.agents, DevGroup.xcode, DevGroup.brew, DevGroup.node, DevGroup.docker, DevGroup.buildTools, DevGroup.projects, DevGroup.deep,
+    DevGroup.agents, DevGroup.xcode, DevGroup.brew, DevGroup.node, DevGroup.docker, DevGroup.androidStudio, DevGroup.buildTools, DevGroup.projects, DevGroup.deep,
   ];
   bool get isDeveloper => developerGroups.contains(this);
 
@@ -44,6 +45,7 @@ extension DevGroupInfo on DevGroup {
         DevGroup.brew => 'Homebrew downloads and logs',
         DevGroup.node => 'npm, Yarn, pnpm, Bun, Deno and Node tooling caches',
         DevGroup.docker => 'Docker Desktop logs and caches. Container data is shown but never removed by Orbit',
+        DevGroup.androidStudio => 'Emulator devices, system images, NDKs, SDK downloads and IDE caches. Project build folders stay under Project Artifacts',
         DevGroup.projects => 'node_modules, build and target folders inside your projects',
         DevGroup.deep => "~/.cache tool folders and stale installers in Downloads: items Orbit can't fully verify",
       };
@@ -59,6 +61,7 @@ extension DevGroupInfo on DevGroup {
         DevGroup.brew => Icons.local_cafe,
         DevGroup.node => Icons.eco,
         DevGroup.docker => Icons.inventory_2,
+        DevGroup.androidStudio => Icons.android,
         DevGroup.projects => Icons.folder_special,
         DevGroup.deep => Icons.manage_search,
       };
@@ -70,6 +73,7 @@ extension DevGroupInfo on DevGroup {
         DevGroup.brew => Colors.greenAccent.shade400,
         DevGroup.node => Colors.red,
         DevGroup.docker => Colors.indigo,
+        DevGroup.androidStudio => Colors.teal,
         DevGroup.projects => Colors.green,
         DevGroup.deep => Colors.brown,
         DevGroup.systemJunk => Colors.purple,

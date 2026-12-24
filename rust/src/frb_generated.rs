@@ -405,13 +405,14 @@ return crate::api::dev::DevEvent::Done(var_field0); }
 2 => crate::api::types::DevGroup::Brew,
 3 => crate::api::types::DevGroup::Node,
 4 => crate::api::types::DevGroup::Docker,
-5 => crate::api::types::DevGroup::BuildTools,
-6 => crate::api::types::DevGroup::Projects,
-7 => crate::api::types::DevGroup::Deep,
-8 => crate::api::types::DevGroup::SystemJunk,
-9 => crate::api::types::DevGroup::UserCache,
-10 => crate::api::types::DevGroup::MailFiles,
-11 => crate::api::types::DevGroup::Leftovers,
+5 => crate::api::types::DevGroup::AndroidStudio,
+6 => crate::api::types::DevGroup::BuildTools,
+7 => crate::api::types::DevGroup::Projects,
+8 => crate::api::types::DevGroup::Deep,
+9 => crate::api::types::DevGroup::SystemJunk,
+10 => crate::api::types::DevGroup::UserCache,
+11 => crate::api::types::DevGroup::MailFiles,
+12 => crate::api::types::DevGroup::Leftovers,
             _ => unreachable!("Invalid variant for DevGroup: {}", inner),
         };}
                 }
@@ -1059,13 +1060,14 @@ Self::Xcode => 1.into_dart(),
 Self::Brew => 2.into_dart(),
 Self::Node => 3.into_dart(),
 Self::Docker => 4.into_dart(),
-Self::BuildTools => 5.into_dart(),
-Self::Projects => 6.into_dart(),
-Self::Deep => 7.into_dart(),
-Self::SystemJunk => 8.into_dart(),
-Self::UserCache => 9.into_dart(),
-Self::MailFiles => 10.into_dart(),
-Self::Leftovers => 11.into_dart(),
+Self::AndroidStudio => 5.into_dart(),
+Self::BuildTools => 6.into_dart(),
+Self::Projects => 7.into_dart(),
+Self::Deep => 8.into_dart(),
+Self::SystemJunk => 9.into_dart(),
+Self::UserCache => 10.into_dart(),
+Self::MailFiles => 11.into_dart(),
+Self::Leftovers => 12.into_dart(),
                     _ => unreachable!(),
                 }
                 }
@@ -1700,13 +1702,14 @@ crate::api::types::DevGroup::Xcode => { 1 }
 crate::api::types::DevGroup::Brew => { 2 }
 crate::api::types::DevGroup::Node => { 3 }
 crate::api::types::DevGroup::Docker => { 4 }
-crate::api::types::DevGroup::BuildTools => { 5 }
-crate::api::types::DevGroup::Projects => { 6 }
-crate::api::types::DevGroup::Deep => { 7 }
-crate::api::types::DevGroup::SystemJunk => { 8 }
-crate::api::types::DevGroup::UserCache => { 9 }
-crate::api::types::DevGroup::MailFiles => { 10 }
-crate::api::types::DevGroup::Leftovers => { 11 }
+crate::api::types::DevGroup::AndroidStudio => { 5 }
+crate::api::types::DevGroup::BuildTools => { 6 }
+crate::api::types::DevGroup::Projects => { 7 }
+crate::api::types::DevGroup::Deep => { 8 }
+crate::api::types::DevGroup::SystemJunk => { 9 }
+crate::api::types::DevGroup::UserCache => { 10 }
+crate::api::types::DevGroup::MailFiles => { 11 }
+crate::api::types::DevGroup::Leftovers => { 12 }
  _ => { unimplemented!(""); }}, serializer);}
                 }
                 

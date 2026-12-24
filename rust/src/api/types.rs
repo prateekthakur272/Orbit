@@ -77,6 +77,7 @@ pub enum DevGroup {
     Brew,
     Node,
     Docker,
+    AndroidStudio,
     BuildTools,
     Projects,
     Deep,

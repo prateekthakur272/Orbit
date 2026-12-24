@@ -6,6 +6,7 @@ import 'package:orbit_flutter/core/models.dart';
 import 'package:orbit_flutter/core/prefs.dart';
 import 'package:orbit_flutter/core/window.dart';
 import 'package:orbit_flutter/src/rust/frb_generated.dart';
+import 'package:orbit_flutter/ui/app_menu.dart';
 import 'package:orbit_flutter/ui/shell.dart';
 import 'package:orbit_flutter/ui/theme.dart';
 import 'package:provider/provider.dart';
@@ -97,7 +98,7 @@ class _OrbitAppState extends State<OrbitApp> with WidgetsBindingObserver {
               themeMode: dark ? ThemeMode.dark : ThemeMode.light,
               scrollBehavior: const _DesktopScrollBehavior(),
               builder: (context, child) => _Zoom(scale: p.uiScale, child: child!),
-              home: const Scaffold(body: RootView()),
+              home: const Scaffold(body: AppMenuBar(child: RootView())),
             ),
           );
         },

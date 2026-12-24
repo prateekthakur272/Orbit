@@ -72,7 +72,7 @@ class _RootViewState extends State<RootView> {
   }
 
   bool _onKey(KeyEvent e) {
-    if (e is! KeyDownEvent || !mounted) return false;
+    if (e is! KeyDownEvent || !mounted || Platform.isMacOS) return false; // macOS: handled by the native menu bar
     final hw = HardwareKeyboard.instance;
     final mod = Platform.isMacOS ? hw.isMetaPressed : hw.isControlPressed;
     if (!mod) return false;
@@ -189,7 +189,6 @@ class AppTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.pal;
-    final prefs = context.read<PrefsModel>();
     final ui = context.read<ShellUi>();
     final nav = context.watch<Nav>();
     return Container(
@@ -219,11 +218,6 @@ class AppTopBar extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        IconBtn(
-          icon: p.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-          tooltip: 'Toggle theme (${modKey}T)', size: 34, iconSize: 15,
-          onClick: () => prefs.setAppearance(p.dark ? 'light' : 'dark'),
-        ),
         const SizedBox(width: 8),
         Btn(label: '${modKey}K', onClick: () => ui.setPalette(true)),
       ]),
